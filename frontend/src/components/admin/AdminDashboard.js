@@ -39,7 +39,7 @@ const AdminDashboard = () => {
   // PHP attendance summary API - optional. If not provided we try to derive it from PHP_PERSONS_API
   const PHP_ATT_SUMMARY_API = process.env.REACT_APP_PHP_ATT_SUMMARY_API || PHP_PERSONS_API.replace('get_persons.php', 'attendance_summary.php');
   const [activeTab, setActiveTab] = useState('dashboard');
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [stats, setStats] = useState({
     totalEmployees: 0,
     presentToday: 0,
@@ -50,10 +50,32 @@ const AdminDashboard = () => {
   const [departments, setDepartments] = useState([]);
   const [roles, setRoles] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [collapsed, setCollapsed] = useState(true);
+  const [summaryType, setSummaryType] = useState("weekly");
+  const [summaryData, setSummaryData] = useState([]);
+
+  
+  useEffect(() => {
+    fetchSummary("weekly");
+  }, []);
 
   useEffect(() => {
     fetchDashboardData();
   }, []);
+
+
+const fetchSummary = async (type) => {
+  try {
+    const res = await adminAPI.getAttendanceSummary(type);
+    if (res.data.success) {
+      setSummaryData(res.data.data);
+    }
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+
 
   const fetchDashboardData = async () => {
     // Only use PHP persons API for My Contacts
@@ -169,6 +191,7 @@ const AdminDashboard = () => {
       toast.error('Failed to fetch dashboard data');
     } finally {
       setLoading(false);
+      // varun
     }
   };
 
@@ -182,7 +205,7 @@ const AdminDashboard = () => {
   };
 
   const closeSidebar = () => {
-    setSidebarOpen(false);
+    setSidebarOpen(true);
   };
 
   const handleTabChange = (tab) => {
@@ -267,26 +290,25 @@ const AdminDashboard = () => {
           </div>
         </div>
       </div>
-
       {/* Middle Section with Attendance and Staff Info */}
       <div className="middle-section">
         <div className="attendance-card">
           <div className="attendance-header">
-            <h3>Attendance</h3>
+            <h3>Today's Attendance</h3>
           </div>
           <div className="attendance-stats">
             <div className="present-section">
-              <span className="count present">{stats.presentToday}</span>
               <span className="label">Present</span>
+              <span className="count present">{stats.presentToday}</span>
             </div>
             <div className="absent-section">
-              <span className="count absent">{stats.absentToday}</span>
               <span className="label">Absent</span>
+              <span className="count absent">{stats.absentToday}</span>
             </div>
           </div>
         </div>
 
-        <div className="staff-sections">
+        {/* <div className="staff-sections">
           <div className="staff-card">
             <div className="staff-header">
               <h4>STAFF</h4>
@@ -313,11 +335,87 @@ const AdminDashboard = () => {
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
 
+{/* Recent Attendance Table */}
+    {/* <div className="recent-attendance">
+      <h3>Attendance Summary</h3>
+      <div className="attendance-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Present</th>  
+              <th>Absent</th>
+              <th>Halfday</th>
+            </tr>
+          </thead>
+          <tbody>
+            {stats.recentAttendance.map((record) => (
+              <tr key={record.sno}>
+                <td>{record.employee_name}</td>
+                <td>
+                  <span className={`status ${record.attendance_status}`}>
+                    {record.attendance_status}
+                  </span>
+                </td>
+                <td>
+                  <span className={`time-status ${record.time_status}`}>
+                    {record.time_status}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div> */}
+
+    <div className="recent-attendance">
+      <h3>Attendance Summary</h3>
+
+      {/* Dropdown */}
+      <select
+        value={summaryType}
+        onChange={(e) => {
+          setSummaryType(e.target.value);
+          fetchSummary(e.target.value);
+        }}
+        className='select-dropdown'
+      >
+        <option value="weekly">Weekly</option>
+        <option value="monthly">Monthly</option>
+      </select>
+
+      <div className="attendance-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Period</th>
+              <th>Present</th>
+              <th>Absent</th>
+              <th>Halfday</th>
+            </tr>
+          </thead>
+          <tbody>
+            {summaryData.map((row, index) => (
+              <tr key={index}>
+                <td>{row.period}</td>
+                <td>{row.present}</td>
+                <td>{row.absent}</td>
+                <td>{row.halfday}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+
+
+
       {/* Attendance Chart Section */}
-      <div className="chart-section">
+      {/* <div className="chart-section">
         <div className="chart-card">
           <h4>All Contact Attendance</h4>
           <div className="chart-container">
@@ -371,46 +469,9 @@ const AdminDashboard = () => {
             />
           </div>
         </div>
-      </div>
+      </div> */}
 
-      {/* Recent Attendance Table */}
-      <div className="recent-attendance">
-        <h3>Recent Attendance</h3>
-        <div className="attendance-table">
-          <table>
-            <thead>
-              <tr>
-                <th>Employee</th>
-                <th>Department</th>
-                <th>Status</th>
-                <th>Time Status</th>
-                <th>Check In</th>
-                <th>Device</th>
-              </tr>
-            </thead>
-            <tbody>
-              {stats.recentAttendance.map((record) => (
-                <tr key={record.sno}>
-                  <td>{record.employee_name}</td>
-                  <td>{record.departmentname}</td>
-                  <td>
-                    <span className={`status ${record.attendance_status}`}>
-                      {record.attendance_status}
-                    </span>
-                  </td>
-                  <td>
-                    <span className={`time-status ${record.time_status}`}>
-                      {record.time_status}
-                    </span>
-                  </td>
-                  <td>{record.check_in_time}</td>
-                  <td>{record.device_accessed}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      
     </div>
   );
 
@@ -424,114 +485,159 @@ const AdminDashboard = () => {
   }
 
   return (
-    <div className="admin-dashboard">
-      {/* Mobile Menu Toggle Button */}
-      <button className="mobile-menu-toggle" onClick={toggleSidebar}>
-        {sidebarOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
+  <div 
+    className={`admin-dashboard 
+      ${sidebarOpen ? 'sidebar-open' : 'sidebar-closed'} 
+      ${collapsed ? 'collapsed' : ''}`}
+  >
+    {/* Hamburger - mobile only */}
+    <button className="mobile-menu-toggle" onClick={toggleSidebar}>
+      {sidebarOpen ? <X size={24} /> : <Menu size={24} />}
+    </button>
 
-      {/* Sidebar Overlay for Mobile */}
-      {sidebarOpen && <div className="sidebar-overlay" onClick={closeSidebar}></div>}
+ 
 
-      <div className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
-        <div className="sidebar-header">
-          <h2>Employees</h2>
-          <p>Admin Panel</p>
-        </div>
 
-        <nav className="sidebar-nav">
-          <ul>
-            <li>
-              <button
-                className={activeTab === 'dashboard' ? 'active' : ''}
-                onClick={() => handleTabChange('dashboard')}
-              >
-                <Building2 size={20} />
-                Dashboard
-              </button>
-            </li>
-            <li>
-              <button
-                className={activeTab === 'employees' ? 'active' : ''}
-                onClick={() => handleTabChange('employees')}
-              >
-                <Users size={20} />
-                Employees
-              </button>
-            </li>
-            <li>
-              <button
-                className={activeTab === 'departments' ? 'active' : ''}
-                onClick={() => handleTabChange('departments')}
-              >
-                <Building2 size={20} />
-                Departments
-              </button>
-            </li>
-            <li>
-              <button
-                className={activeTab === 'roles' ? 'active' : ''}
-                onClick={() => handleTabChange('roles')}
-              >
-                <UserPlus size={20} />
-                Roles
-              </button>
-            </li>
-            <li>
-              <button
-                className={activeTab === 'shifts' ? 'active' : ''}
-                onClick={() => handleTabChange('shifts')}
-              >
-                <Clock size={20} />
-                Define Shift
-              </button>
-            </li>
-            <li>
-              <button
-                className={activeTab === 'notifications' ? 'active' : ''}
-                onClick={() => handleTabChange('notifications')}
-              >
-                <Bell size={20} />
-                Notifications
-              </button>
-            </li>
-            <li>
-              <button
-                className={activeTab === 'holidays' ? 'active' : ''}
-                onClick={() => handleTabChange('holidays')}
-              >
-                <Calendar size={20} />
-                Holiday
-              </button>
-            </li>
-            <li>
-              <button
-                className={activeTab === 'attendance-report' ? 'active' : ''}
-                onClick={() => handleTabChange('attendance-report')}
-              >
-                <FileText size={20} />
-                Attendance Report
-              </button>
-            </li>
-          </ul>
-        </nav>
+    {/* Sidebar Overlay - only mobile */}
+    {sidebarOpen && <div className="sidebar-overlay" onClick={closeSidebar}></div>}
 
-        <div className="sidebar-footer">
-          <div className="user-info">
-            <p>{user?.name}</p>
-            <small>{user?.email}</small>
-          </div>
-          <button className="logout-btn" onClick={handleLogout}>
-            Logout
-          </button>
-        </div>
+    <div className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
+     
+     <div 
+  className="sidebar-header logo-area"
+  onClick={() => {
+    // Collapse toggles only on desktop
+    if (window.innerWidth > 768) setCollapsed(!collapsed);
+  }}
+  style={{ cursor: "pointer" }}
+>
+  <div className="logo-wrapper">
+    {/* If you have a logo image */}
+    {/* <img src={logo} alt="Admin Panel" className="admin-logo" /> */}
+
+    {/* Fallback: Text Logo */}
+    <div className="logo-circle"><Menu size={20} /></div>
+
+    {!collapsed && (
+      <div className="logo-text">
+        <h2>Admin Panel</h2>
+        <p>Management</p>
       </div>
+    )}
+  </div>
+</div>
 
-      <div className="main-content">
-        {renderContent()}
+
+      <nav className="sidebar-nav">
+        <ul>
+          <li>
+            <button 
+              className={activeTab === 'dashboard' ? 'active' : ''} 
+              onClick={() => handleTabChange('dashboard')}
+              title="Dashboard"
+            >
+              <Building2 size={20} />
+              {!collapsed && <span>Dashboard</span>}
+            </button>
+          </li>
+
+          <li>
+            <button 
+              className={activeTab === 'employees' ? 'active' : ''} 
+              onClick={() => handleTabChange('employees')}
+              title="Employees"
+            >
+              <Users size={20} />
+              {!collapsed && <span>Employees</span>}
+            </button>
+          </li>
+
+          <li>
+            <button 
+              className={activeTab === 'departments' ? 'active' : ''} 
+              onClick={() => handleTabChange('departments')}
+              title="Departments"
+            >
+              <Building2 size={20} />
+              {!collapsed && <span>Departments</span>}
+            </button>
+          </li>
+
+          <li>
+            <button 
+              className={activeTab === 'roles' ? 'active' : ''} 
+              onClick={() => handleTabChange('roles')}
+              title="Roles"
+            >
+              <UserPlus size={20} />
+              {!collapsed && <span>Roles</span>}
+            </button>
+          </li>
+
+          <li>
+            <button 
+              className={activeTab === 'shifts' ? 'active' : ''} 
+              onClick={() => handleTabChange('shifts')}
+              title="Shifts"
+            >
+              <Clock size={20} />
+              {!collapsed && <span>Define Shift</span>}
+            </button>
+          </li>
+
+          <li>
+            <button 
+              className={activeTab === 'notifications' ? 'active' : ''} 
+              onClick={() => handleTabChange('notifications')}
+              title="Notifications"
+            >
+              <Bell size={20} />
+              {!collapsed && <span>Notifications</span>}
+            </button>
+          </li>
+
+          <li>
+            <button 
+              className={activeTab === 'holidays' ? 'active' : ''} 
+              onClick={() => handleTabChange('holidays')}
+              title="Holidays"
+            >
+              <Calendar size={20} />
+              {!collapsed && <span>Holidays</span>}
+            </button>
+          </li>
+
+          <li>
+            <button 
+              className={activeTab === 'attendance-report' ? 'active' : ''} 
+              onClick={() => handleTabChange('attendance-report')}
+              title="Attendance Report"
+            >
+              <FileText size={20} />
+              {!collapsed && <span>Attendance Report</span>}
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div className="sidebar-footer">
+        {!collapsed && (
+          <>
+            <div className="user-info">
+              <p>{user?.name}</p>
+              <small>{user?.email}</small>
+            </div>
+            <button className="logout-btn" onClick={handleLogout}>
+              Logout
+            </button>
+          </>
+        )}
       </div>
     </div>
-  );
+
+    <div className="main-content">{renderContent()}</div>
+  </div>
+);
 };
 
 export default AdminDashboard;
