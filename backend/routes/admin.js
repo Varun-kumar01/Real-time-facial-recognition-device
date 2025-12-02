@@ -12,6 +12,7 @@ const { generatePassword, sendPasswordResetEmail, sendNewEmployeeCredentials } =
 const router = express.Router();
 const config = require('../config');
 
+console.log("triggered the admin.js page");
 // Helper function to sync employee to managers table if role is Manager
 async function syncEmployeeToManagers(employeeId) {
   try {
@@ -1743,5 +1744,54 @@ router.get('/attendance-report/download', authenticateAdmin, async (req, res) =>
     }
   }
 });
+
+// Attendance Summary (Weekly / Monthly)
+router.get('/attendance/summary/:type', async (req, res) => {
+  const { type } = req.params;
+
+  try {
+    let query = "";
+
+    if (type === "weekly") {
+      query = `
+        SELECT 
+          YEARWEEK(date, 1) AS period_key,
+          CONCAT('Week ', WEEK(date)) AS period,
+          SUM(status = 'Present') AS present,
+          SUM(status = 'Absent') AS absent,
+          SUM(status = 'Halfday') AS halfday
+        FROM attendance_summary
+        GROUP BY YEARWEEK(date, 1)
+        ORDER BY period_key DESC;
+      `;
+    }
+
+    if (type === "monthly") {
+      query = `
+        SELECT 
+          DATE_FORMAT(date, '%Y-%m') AS period_key,
+          DATE_FORMAT(date, '%M %Y') AS period,
+          SUM(status = 'Present') AS present,
+          SUM(status = 'Absent') AS absent,
+          SUM(status = 'Halfday') AS halfday
+        FROM attendance_summary
+        GROUP BY DATE_FORMAT(date, '%Y-%m')
+        ORDER BY period_key DESC;
+      `;
+    }
+
+    // FIXED
+    const rows = await db.query(query);
+
+    res.json({ success: true, data: rows });
+
+  } catch (err) {
+    console.error('Attendance summary error:', err);
+    res.status(500).json({ success: false, message: "Server error" });
+  }
+});
+
+
+
 
 module.exports = router;

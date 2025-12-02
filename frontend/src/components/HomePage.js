@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Users, Shield, Clock, BarChart3 } from 'lucide-react';
 import './HomePage.css';
 
+
 const HomePage = () => {
   return (
     <div className="homepage">
@@ -37,7 +38,9 @@ const HomePage = () => {
                 Comprehensive employee management solution with attendance tracking, 
                 biometric integration, and real-time reporting.
               </p>
-              <div className="hero-actions">
+              
+              {/* these buttons are not required */}
+              {/* <div className="hero-actions">
                 <Link to="/admin/login" className="btn btn-primary">
                   Admin Dashboard
                 </Link>
@@ -45,13 +48,13 @@ const HomePage = () => {
                   Manager Portal
                 </Link>
                 <Link to="/employee/login" className="btn btn-primary">
-                  Employee Portal
+                  Employee varun
                 </Link>
-              </div>
+              </div> */}
             </div>
             <div className="hero-image">
-              <div className="feature-grid">
-                <div className="feature-card">
+              {/* <div className="feature-grid">
+                <div className="feature-card" >
                   <Users size={48} />
                   <h3>Employee Management</h3>
                   <p>Manage employee data, roles, and departments</p>
@@ -66,7 +69,27 @@ const HomePage = () => {
                   <h3>Analytics & Reports</h3>
                   <p>Comprehensive reporting and analytics</p>
                 </div>
+              </div> */}
+              <div className="feature-grid">
+                <Link to="/admin/login" className="feature-card">
+                  <Users size={48} />
+                  <h3>Employee Management</h3>
+                  <p>Manage employee data, roles, and departments</p>
+                </Link>
+
+                <Link to="/employee/login" className="feature-card">
+                  <Clock size={48} />
+                  <h3>Attendance Tracking</h3>
+                  <p>Real-time attendance with biometric integration</p>
+                </Link>
+
+                <Link to="/employee/login" className="feature-card">
+                  <BarChart3 size={48} />
+                  <h3>Analytics & Reports</h3>
+                  <p>Comprehensive reporting and analytics</p>
+                </Link>
               </div>
+
             </div>
           </div>
         </section>

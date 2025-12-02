@@ -1,8 +1,103 @@
 /* Employee Dashboard Styles */
+/* .employee-dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f7fa;
+} */
+
+/* ===========================
+   COLLAPSIBLE SIDEBAR (DESKTOP)
+   =========================== */
 .employee-dashboard {
   display: flex;
   min-height: 100vh;
   background: #f5f7fa;
+}
+
+.emp-dash-sidebar {
+  transition: width 0.3s ease;
+}
+
+.emp-dash-main-content {
+  transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+/* When collapsed */
+.employee-dashboard.collapsed .emp-dash-sidebar {
+  width: 80px !important;
+}
+
+.employee-dashboard.collapsed .emp-dash-main-content {
+  margin-left: 80px !important;
+  width: calc(100% - 80px) !important;
+}
+
+/* Hide text when collapsed */
+.employee-dashboard.collapsed .emp-dash-sidebar-nav button span,
+.employee-dashboard.collapsed .logo-text,
+.employee-dashboard.collapsed .emp-dash-user-info,
+.employee-dashboard.collapsed .emp-dash-logout-btn {
+  display: none !important;
+}
+
+/* Center icons */
+.employee-dashboard.collapsed .emp-dash-sidebar-nav button {
+  justify-content: center;
+  padding: 14px 0 !important;
+}
+
+.employee-dashboard.collapsed .emp-dash-sidebar-nav button svg {
+  margin: 0;
+}
+
+/* Logo collapse behavior */
+.logo-area {
+  padding: 20px 25px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.3s ease;
+  margin-top: 50px;
+}
+
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.emp-logo-circle {
+  width: 45px;
+  height: 45px;
+  background: white;
+  color: #4A4FE4;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.employee-dashboard.collapsed .logo-area {
+  justify-content: center !important;
+  padding: 20px 0 !important;
+}
+
+/* Disable collapse on mobile */
+@media (max-width: 768px) {
+  .employee-dashboard.collapsed .emp-dash-sidebar {
+    width: 280px !important;
+  }
+
+  .employee-dashboard.collapsed .emp-dash-main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .logo-area {
+    cursor: default !important;
+  }
 }
 
 .emp-dash-sidebar {
@@ -277,7 +372,7 @@
 
 /* Profile View */
 .profile-view {
-  max-width: 1000px;
+  /* max-width: 1000px; */
   width: 100%;
 }
 
@@ -384,9 +479,9 @@
 }
 
 /* Attendance View */
-.attendance-view {
+/* .attendance-view {
   max-width: 1200px;
-}
+} */
 
 .attendance-header {
   display: flex;
@@ -563,9 +658,9 @@
 }
 
 /* Holidays View */
-.holidays-view {
+/* .holidays-view {
   max-width: 1000px;
-}
+} */
 
 .holidays-header {
   display: flex;
@@ -735,9 +830,9 @@
 }
 
 /* Notifications View */
-.notifications-view {
+/* .notifications-view {
   max-width: 800px;
-}
+} */
 
 .notifications-header {
   display: flex;
@@ -878,7 +973,7 @@
 
 /* Change Password View */
 .change-password-view {
-  max-width: 1000px;
+  /* max-width: 1000px; */
   width: 100%;
 }
 

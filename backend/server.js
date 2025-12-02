@@ -5,7 +5,7 @@ const { testConnection, db } = require('./database');
 const config = require('./config');
 
 // Import routes
-const adminRoutes = require('./routes/admin');
+const adminRoutes = require('./routes/admin.js');
 const employeeRoutes = require('./routes/employee');
 const authRoutes = require('./routes/auth');
 const shiftsRoutes = require('./routes/shifts');
@@ -197,7 +197,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/employee', employeeRoutes);
-app.use('/api/admin', shiftsRoutes);
+// app.use('/api/admin', shiftsRoutes);
 app.use('/api/manager', managerRoutes);
 // Proxy for realtime PHP device APIs (avoids CORS issues from browser)
 app.use('/api/php', phpProxyRoutes);
