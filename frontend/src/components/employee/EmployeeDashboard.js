@@ -36,6 +36,8 @@ const EmployeeDashboard = () => {
   });
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [collapsed, setCollapsed] = useState(false);
+
 
   useEffect(() => {
     fetchAttendanceStats();
@@ -132,7 +134,11 @@ const EmployeeDashboard = () => {
   };
 
   return (
-    <div className={`employee-dashboard ${sidebarOpen ? 'sidebar-open' : ''}`}>
+<div 
+  className={`employee-dashboard 
+    ${sidebarOpen ? 'sidebar-open' : ''} 
+    ${collapsed ? 'collapsed' : ''}`}
+>
       {/* Mobile Menu Toggle */}
       <button className="mobile-menu-toggle" onClick={toggleSidebar}>
         {sidebarOpen ? <X size={24} /> : <Menu size={24} />}
@@ -141,62 +147,85 @@ const EmployeeDashboard = () => {
       {/* Sidebar Overlay */}
       {sidebarOpen && <div className="sidebar-overlay" onClick={closeSidebar}></div>}
 
-      <div className={`emp-dash-sidebar ${sidebarOpen ? 'open' : ''}`}>
-        <div className="emp-dash-sidebar-header">
-          <h2>Employee Portal</h2>
-          <p>Welcome, {user?.name}</p>
-        </div>
+      <div 
+  className={`emp-dash-sidebar 
+    ${sidebarOpen ? 'open' : ''} 
+    ${collapsed ? 'collapsed' : ''}`}
+>
 
-        <nav className="emp-dash-sidebar-nav">
-          <ul>
-            <li>
-              <button
-                className={activeTab === 'profile' ? 'active' : ''}
-                onClick={() => handleTabChange('profile')}
-              >
-                <User size={20} />
-                Profile
-              </button>
-            </li>
-            <li>
-              <button
-                className={activeTab === 'attendance' ? 'active' : ''}
-                onClick={() => handleTabChange('attendance')}
-              >
-                <Clock size={20} />
-                Attendance
-              </button>
-            </li>
-            <li>
-              <button
-                className={activeTab === 'holidays' ? 'active' : ''}
-                onClick={() => handleTabChange('holidays')}
-              >
-                <CalendarDays size={20} />
-                Public Holidays
-              </button>
-            </li>
-            <li>
-              <button
-                className={activeTab === 'notifications' ? 'active' : ''}
-                onClick={() => handleTabChange('notifications')}
-              >
-                <Bell size={20} />
-                Notifications
-                {unreadCount > 0 && <span className="emp-notification-badge">{unreadCount}</span>}
-              </button>
-            </li>
-            <li>
-              <button
-                className={activeTab === 'changePassword' ? 'active' : ''}
-                onClick={() => handleTabChange('changePassword')}
-              >
-                <Lock size={20} />
-                Change Password
-              </button>
-            </li>
-          </ul>
-        </nav>
+        <div 
+  className="emp-dash-sidebar-header logo-area"
+  onClick={() => {
+    if (window.innerWidth > 768) setCollapsed(!collapsed);
+  }}
+  style={{ cursor: "pointer" }}
+>
+  <div className="logo-wrapper">
+    <div className="emp-logo-circle"><Menu size={20} /></div>
+
+    {!collapsed && (
+      <div className="logo-text">
+        <h2>Employee Portal</h2>
+        <p>Welcome, {user?.name}</p>
+      </div>
+    )}
+  </div>
+</div>
+
+
+      <nav className="emp-dash-sidebar-nav">
+  <ul>
+    <li>
+      <button
+        className={activeTab === 'profile' ? 'active' : ''}
+        onClick={() => handleTabChange('profile')}
+      >
+        <User size={20} />
+        {!collapsed && <span>Profile</span>}
+      </button>
+    </li>
+    <li>
+      <button
+        className={activeTab === 'attendance' ? 'active' : ''}
+        onClick={() => handleTabChange('attendance')}
+      >
+        <Clock size={20} />
+        {!collapsed && <span>Attendance</span>}
+      </button>
+    </li>
+    <li>
+      <button
+        className={activeTab === 'holidays' ? 'active' : ''}
+        onClick={() => handleTabChange('holidays')}
+      >
+        <CalendarDays size={20} />
+        {!collapsed && <span>Public Holidays</span>}
+      </button>
+    </li>
+    <li>
+      <button
+        className={activeTab === 'notifications' ? 'active' : ''}
+        onClick={() => handleTabChange('notifications')}
+      >
+        <Bell size={20} />
+        {!collapsed && <span>Notifications</span>}
+        {!collapsed && unreadCount > 0 && (
+          <span className="emp-notification-badge">{unreadCount}</span>
+        )}
+      </button>
+    </li>
+    <li>
+      <button
+        className={activeTab === 'changePassword' ? 'active' : ''}
+        onClick={() => handleTabChange('changePassword')}
+      >
+        <Lock size={20} />
+        {!collapsed && <span>Change Password</span>}
+      </button>
+    </li>
+  </ul>
+</nav>
+
 
         <div className="emp-dash-sidebar-footer">
           <div className="emp-dash-user-info">

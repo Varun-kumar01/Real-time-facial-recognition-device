@@ -57,6 +57,7 @@ export const authAPI = {
 export const adminAPI = {
   getDashboardStats: () => api.get('/admin/dashboard/stats'),
   getEmployees: () => api.get('/admin/employees'),
+  getAttendanceSummary: (type) => api.get(`/admin/attendance/summary/${type}`),
   addEmployee: (employeeData) => {
     // If payload contains File/Blob values, send as multipart/form-data;
     // otherwise send JSON so backend body-parsers can read it.

@@ -6,7 +6,7 @@
 }
 
 .admin-dashboard .sidebar {
-  width: 340px;
+  width: 300px;
   background: linear-gradient(180deg, #7B73FF 0%, #5E56E8 50%, #4842C9 100%);
   color: white;
   display: flex;
@@ -38,6 +38,67 @@
   font-size: 14px;
   font-weight: 300;
 }
+
+/* ============================
+   COLLAPSIBLE SIDEBAR SUPPORT
+=============================*/
+
+/* When collapsed (desktop only) */
+.admin-dashboard.collapsed .sidebar {
+  width: 80px !important;
+}
+
+/* Main content shifts accordingly */
+.admin-dashboard.collapsed .main-content {
+  margin-left: 80px !important;
+  width: calc(100% - 80px) !important;
+}
+
+/* Hide text when collapsed */
+.admin-dashboard.collapsed .sidebar-nav button span,
+.admin-dashboard.collapsed .sidebar-header h2,
+.admin-dashboard.collapsed .sidebar-header p,
+.admin-dashboard.collapsed .user-info,
+.admin-dashboard.collapsed .logout-btn {
+  display: none !important;
+}
+
+/* Center icons when collapsed */
+.admin-dashboard.collapsed .sidebar-nav button {
+  justify-content: center;
+  padding: 12px 0 !important;
+}
+
+.admin-dashboard.collapsed .sidebar-nav button svg {
+  margin: 0 !important;
+}
+
+/* Collapse toggle button */
+.collapse-toggle {
+  position: fixed;
+  top: 20px;
+  left: 350px;
+  z-index: 1400;
+  padding: 8px 12px;
+  border: none;
+  background: #7B73FF;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.select-dropdown{
+  padding: 3px 7px;
+  border-radius: 20px;
+  background-color: #7B73FF;
+  cursor: pointer;
+}
+
+.admin-dashboard.collapsed .collapse-toggle {
+  left: 90px !important;
+}
+
 
 .admin-dashboard .sidebar-nav {
   flex: 1;
@@ -144,17 +205,81 @@
   box-shadow: 0 8px 24px rgba(255, 71, 87, 0.5);
 }
 
-.admin-dashboard .main-content {
+/* .admin-dashboard .main-content {
   flex: 1;
   margin-left: 340px;
   padding: 30px;
   overflow-x: hidden;
   width: calc(100% - 340px);
   box-sizing: border-box;
+} */
+ .admin-dashboard .main-content {
+  margin-left: 280px;
+  width: calc(100% - 340px);
+  transition: margin-left 0.3s ease, width 0.3s ease;
+  
 }
 
+
+/* Sidebar Logo Area */
+.logo-area {
+  padding: 20px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  transition: all 0.3s ease;
+}
+
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Circle Logo */
+.logo-circle {
+  width: 45px;
+  height: 45px;
+  background: white;
+  color: #7B73FF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(255,255,255,0.3);
+}
+
+/* Logo Text */
+.logo-text h2 {
+  margin: 0;
+  font-size: 20px;
+  color: white;
+  font-weight: 600;
+}
+
+.logo-text p {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+}
+
+/* Collapsed mode hides text */
+.admin-dashboard.collapsed .logo-text {
+  display: none !important;
+}
+
+/* Center logo when collapsed */
+.admin-dashboard.collapsed .logo-area {
+  justify-content: center !important;
+  padding: 20px 0 !important;
+}
+
+
+
 .dashboard-content {
-  max-width: 1200px;
+  /* max-width: 1200px; */
   width: 100%;
 }
 
@@ -237,10 +362,11 @@
 
 /* Middle Section */
 .middle-section {
-  display: grid;
+  /* display: grid;
   grid-template-columns: 1fr 2fr;
-  gap: 30px;
-  margin-bottom: 30px;
+  gap: 30px;*/
+  margin-bottom: 30px; 
+  width: 100%;
 }
 
 .attendance-card {

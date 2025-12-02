@@ -5,6 +5,7 @@ const { authenticateAdmin } = require('../auth');
 
 const router = express.Router();
 
+console.log("SHIFT ROUTES LOADED");
 
 
 // Get all shifts
